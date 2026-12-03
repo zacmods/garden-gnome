@@ -5,7 +5,7 @@ right-click it for daily gifts, offerings and (if you let it) harmless pranks. U
 into a **Cheat Gnome**, which adds a cheat menu.
 
 - **Minecraft:** Java Edition 26.3
-- **Loader:** Fabric (requires [Fabric API](https://modrinth.com/mod/fabric-api))
+- **Loader:** Fabric (requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api))
 - **Made for:** single-player (works on a LAN world too)
 
 ![Gnome variants](docs/preview.png)
