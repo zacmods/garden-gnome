@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_garden_gnome": {
+      "conditions": {
+        "items": [
+          {
+            "items": "gardengnome:gnome"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_nether_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:nether_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "gardengnome:cheat_gnome_upgrade"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_garden_gnome",
+      "has_nether_star"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "gardengnome:cheat_gnome_upgrade"
+    ]
+  }
+}

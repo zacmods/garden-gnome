@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "misc",
+  "input": "gardengnome:gnome",
+  "material": "minecraft:nether_star",
+  "result": {
+    "id": "gardengnome:cheat_gnome"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "gardengnome:block/gnome_base",
+  "textures": {
+    "face": "gardengnome:block/face/spectacled"
+  }
+}

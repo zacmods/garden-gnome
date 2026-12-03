@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gardengnome",
+  "version": "${version}",
+  "name": "Garden Gnome",
+  "description": "A throwback to The Sims cheat gnome. Craft a Garden Gnome for daily gifts, offerings and harmless mischief, then upgrade it with a Nether Star into a Cheat Gnome with a cheat menu.",
+  "authors": ["ZacMods"],
+  "license": "MIT",
+  "icon": "assets/gardengnome/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.gardengnome.GardenGnome"],
+    "client": ["com.gardengnome.client.GardenGnomeClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
