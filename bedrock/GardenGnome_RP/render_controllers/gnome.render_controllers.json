@@ -1,0 +1,148 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.gardengnome.gnome_body": {
+      "arrays": {
+        "textures": {
+          "Array.body": [
+            "Texture.body_0",
+            "Texture.body_1",
+            "Texture.body_2",
+            "Texture.body_3",
+            "Texture.body_4",
+            "Texture.body_5",
+            "Texture.body_6",
+            "Texture.body_7",
+            "Texture.body_8",
+            "Texture.body_9",
+            "Texture.body_10",
+            "Texture.body_11",
+            "Texture.body_12",
+            "Texture.body_13",
+            "Texture.body_14",
+            "Texture.body_15",
+            "Texture.body_16",
+            "Texture.body_17",
+            "Texture.body_18",
+            "Texture.body_19",
+            "Texture.body_20",
+            "Texture.body_21",
+            "Texture.body_22",
+            "Texture.body_23",
+            "Texture.body_24",
+            "Texture.body_25",
+            "Texture.body_26",
+            "Texture.body_27",
+            "Texture.body_28",
+            "Texture.body_29",
+            "Texture.body_30",
+            "Texture.body_31",
+            "Texture.body_32"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.body[query.property('gardengnome:terracotta')]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body": true
+        },
+        {
+          "star": "query.property('gardengnome:cheat')"
+        }
+      ]
+    },
+    "controller.render.gardengnome.gnome_hat": {
+      "arrays": {
+        "textures": {
+          "Array.hat": [
+            "Texture.hat_0",
+            "Texture.hat_1",
+            "Texture.hat_2",
+            "Texture.hat_3",
+            "Texture.hat_4",
+            "Texture.hat_5",
+            "Texture.hat_6",
+            "Texture.hat_7",
+            "Texture.hat_8",
+            "Texture.hat_9",
+            "Texture.hat_10",
+            "Texture.hat_11",
+            "Texture.hat_12",
+            "Texture.hat_13",
+            "Texture.hat_14",
+            "Texture.hat_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.hat[query.property('gardengnome:hat')]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "hat": true
+        }
+      ]
+    },
+    "controller.render.gardengnome.gnome_beard": {
+      "arrays": {
+        "textures": {
+          "Array.beard": [
+            "Texture.beard_0",
+            "Texture.beard_1",
+            "Texture.beard_2",
+            "Texture.beard_3",
+            "Texture.beard_4",
+            "Texture.beard_5",
+            "Texture.beard_6",
+            "Texture.beard_7",
+            "Texture.beard_8",
+            "Texture.beard_9",
+            "Texture.beard_10",
+            "Texture.beard_11",
+            "Texture.beard_12",
+            "Texture.beard_13",
+            "Texture.beard_14",
+            "Texture.beard_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.beard[query.property('gardengnome:beard')]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "beard": true
+        }
+      ]
+    }
+  }
+}
