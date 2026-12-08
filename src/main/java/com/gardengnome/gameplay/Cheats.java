@@ -137,8 +137,11 @@ public final class Cheats {
 	 * room there, it goes into their inventory instead.
 	 */
 	private static void takeUsHome(ServerPlayer player, ServerLevel level, BlockPos gnomePos) {
-		// Doesn't use up a respawn anchor's charge. Falls back to the world spawn when the bed or anchor is gone.
+		// Doesn't use up a respawn anchor's charge. Falls back to the world spawn when the bed or anchor is gone,
+		// or when the player has never set one.
+		boolean noBed = player.getRespawnConfig() == null;
 		TeleportTransition home = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
+		noBed |= home.missingRespawnBlock();
 		Fx.particles(level, "minecraft:poof", player.getX(), player.getY() + 1.0, player.getZ(), 0.4, 15, 0.02);
 
 		if (player.teleport(home) == null) {
@@ -148,7 +151,7 @@ public final class Cheats {
 
 		ServerLevel homeLevel = player.level();
 		Fx.sound(homeLevel, "minecraft:entity.enderman.teleport", player.getX(), player.getY(), player.getZ(), 1.0F, 1.2F);
-		Fx.say(player, Component.translatable(home.missingRespawnBlock() ? "cheat.gardengnome.take_us_home.no_bed" : "cheat.gardengnome.take_us_home.done"));
+		Fx.say(player, Component.translatable(noBed ? "cheat.gardengnome.take_us_home.no_bed" : "cheat.gardengnome.take_us_home.done"));
 
 		// The gnome's old spot is still loaded this tick. The home area is loaded by looking at it.
 		if (!(level.getBlockEntity(gnomePos) instanceof GnomeBlockEntity gnome)) {
