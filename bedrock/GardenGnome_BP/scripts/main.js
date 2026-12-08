@@ -6,6 +6,7 @@ import { CHEAT_GNOME_ITEM, COLOR_NAMES, DEFAULT_LOOK, FACE_NAMES, GNOME_ENTITY, 
 import { isNeglected, markVisited, now, popDecoy, prankedRecently, randomPrank, tickEffects, tickNeglect } from "./mischief.js";
 import { TREAT_EFFECTS, describe, dailyGift, natureGift, offeringKind, shinyGift } from "./rewards.js";
 import { showCheatMenu, showSettings } from "./ui.js";
+import { deliverHomeboundGnome } from "./cheats.js";
 // ===================================================================== startup: item placing and the settings command
 const FACE_OFFSET = {
     [Direction.Up]: { x: 0, y: 1, z: 0 },
@@ -286,6 +287,11 @@ world.afterEvents.entityHitEntity.subscribe((event) => {
     }
 });
 // ===================================================================== join gift and timers
+// A gnome whose trip home was cut short when its player left the game.
+world.afterEvents.playerSpawn.subscribe((event) => {
+    if (event.initialSpawn)
+        deliverHomeboundGnome(event.player);
+});
 world.afterEvents.playerSpawn.subscribe((event) => {
     if (!event.initialSpawn || !getConfig().giveGnomeOnFirstJoin)
         return;
