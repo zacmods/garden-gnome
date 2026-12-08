@@ -4,7 +4,7 @@ A throwback to the cheat gnome from The Sims. Craft a little **Garden Gnome** st
 right-click it for daily gifts, offerings and (if you let it) harmless pranks. Upgrade it with a Nether Star
 into a **Cheat Gnome**, which adds a cheat menu.
 
-- **Minecraft:** Java Edition 26.3
+- **Minecraft:** Java Edition 26.4
 - **Loader:** Fabric (requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api))
 - **Made for:** single-player (works on a LAN world too)
 
