@@ -4,7 +4,7 @@ A throwback to the cheat gnome from The Sims. Craft a little **Garden Gnome** st
 right-click it for daily gifts, offerings and (if you let it) harmless pranks. Upgrade it with a Nether Star
 into a **Cheat Gnome**, which adds a cheat menu.
 
-- **Minecraft:** Java Edition 26.3
+- **Minecraft:** Java Edition 26.4
 - **Loader:** Fabric (requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api))
 - **Made for:** single-player (works on a LAN world too)
 
@@ -168,3 +168,16 @@ The jar ends up in `build/libs/`.
 ## License
 
 MIT
+
+## Minecraft versions
+
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+
+| Minecraft | Branch | Jar name ends in |
+|---|---|---|
+| 26.4 | `main` | `+26.4.jar` |
+| 26.3 | `26.3` | `+26.3.jar` |
+
+To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
+
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
