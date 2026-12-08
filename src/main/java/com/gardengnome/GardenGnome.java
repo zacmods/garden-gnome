@@ -22,7 +22,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
@@ -78,7 +78,7 @@ public class GardenGnome implements ModInitializer {
 	public static final DecoyGnomeBlock DECOY_GNOME_BLOCK = new DecoyGnomeBlock(BlockBehaviour.Properties.of()
 			.setId(DECOY_GNOME_KEY)
 			.instabreak()
-			.sound(SoundType.STONE)
+			.sound(BlockSoundSets.STONE)
 			.noOcclusion()
 			.pushReaction(PushReaction.POPPED));
 
@@ -106,7 +106,7 @@ public class GardenGnome implements ModInitializer {
 		return BlockBehaviour.Properties.of()
 				.setId(key)
 				.strength(1.0F, 1200.0F)
-				.sound(SoundType.STONE)
+				.sound(BlockSoundSets.STONE)
 				.noOcclusion()
 				.pushReaction(PushReaction.IMMOVEABLE);
 	}
