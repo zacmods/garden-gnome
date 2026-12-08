@@ -92,8 +92,8 @@ public class GnomeSettingsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		int top = top();
 		graphics.centeredText(this.font, this.title.getString(), this.width / 2, top - 16, 0xFFFFD86B);
 		graphics.centeredText(this.font, Component.translatable("screen.gardengnome.settings_hint").getString(),
