@@ -7,6 +7,7 @@ into a **Cheat Gnome**, which adds a cheat menu.
 - **Minecraft:** Java Edition 26.3
 - **Loader:** Fabric (requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api))
 - **Made for:** single-player (works on a LAN world too)
+- **Bedrock Edition:** there's an add-on version too, in [`bedrock/`](bedrock/README.md)
 
 ![Gnome variants](docs/preview.png)
 
