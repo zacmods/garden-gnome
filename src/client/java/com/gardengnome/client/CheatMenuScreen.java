@@ -16,8 +16,8 @@ import com.gardengnome.net.OpenGnomeMenuPayload;
 
 /** The gnome's cheat menu: a grid of one-click cheats. */
 public class CheatMenuScreen extends Screen {
-	private static final int COLUMNS = 3;
-	private static final int BUTTON_WIDTH = 116;
+	private static final int COLUMNS = 4;
+	private static final int BUTTON_WIDTH = 110;
 	private static final int BUTTON_HEIGHT = 20;
 	private static final int GAP = 4;
 

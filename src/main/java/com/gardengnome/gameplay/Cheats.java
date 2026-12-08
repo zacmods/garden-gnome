@@ -3,8 +3,11 @@ package com.gardengnome.gameplay;
 import java.util.List;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -15,11 +18,14 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 
 import com.gardengnome.GardenGnome;
+import com.gardengnome.block.GnomeBlock;
 import com.gardengnome.block.GnomeBlockEntity;
 
 /**
@@ -29,13 +35,12 @@ public final class Cheats {
 	private Cheats() {
 	}
 
-	/** Cheat ids in menu order. The client uses this list to build its buttons. */
+	/** Cheat ids in menu order (four to a row). The client uses this list to build its buttons. */
 	public static final String[] IDS = {
-			"motherlode", "superpowers", "shoo_monsters",
-			"make_all_happy", "free_real_estate", "skill_boost",
-			"day", "night", "clear_skies",
-			"rain", "fly", "fix_everything",
-			"instant_harvest", "gnome_gift", "settings"
+			"motherlode", "superpowers", "shoo_monsters", "make_all_happy",
+			"free_real_estate", "skill_boost", "fix_everything", "gnome_gift",
+			"day", "night", "clear_skies", "rain",
+			"fly", "take_us_home", "instant_harvest", "settings"
 	};
 
 	/** Cheats that change things for everyone: operators only on servers. */
@@ -95,6 +100,7 @@ public final class Cheats {
 				player.setAttached(GardenGnome.GNOME_FLIGHT, canFly);
 				Fx.say(player, Component.translatable(canFly ? "cheat.gardengnome.fly.on" : "cheat.gardengnome.fly.off"));
 			}
+			case "take_us_home" -> takeUsHome(player, level, gnomePos);
 			case "fix_everything" -> {
 				int fixed = repairAll(player.getInventory());
 				Fx.say(player, Component.translatable("cheat.gardengnome.fix_everything.done", fixed));
@@ -123,6 +129,94 @@ public final class Cheats {
 		Fx.tell(player, Component.translatable("cheat.gardengnome.used", Component.translatable("cheat.gardengnome." + cheat))
 				.withStyle(ChatFormatting.GRAY)
 				.withStyle(style -> style.withItalic(true)));
+	}
+
+	/**
+	 * Sends the player to their bed (or respawn anchor, or the world spawn if they have neither) and brings the gnome
+	 * along: it's set down on a free spot beside them, from any dimension, keeping its look, owner and timers. With no
+	 * room there, it goes into their inventory instead.
+	 */
+	private static void takeUsHome(ServerPlayer player, ServerLevel level, BlockPos gnomePos) {
+		// Doesn't use up a respawn anchor's charge. Falls back to the world spawn when the bed or anchor is gone.
+		TeleportTransition home = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
+		Fx.particles(level, "minecraft:poof", player.getX(), player.getY() + 1.0, player.getZ(), 0.4, 15, 0.02);
+
+		if (player.teleport(home) == null) {
+			// The trip didn't happen, so the gnome stays put.
+			return;
+		}
+
+		ServerLevel homeLevel = player.level();
+		Fx.sound(homeLevel, "minecraft:entity.enderman.teleport", player.getX(), player.getY(), player.getZ(), 1.0F, 1.2F);
+		Fx.say(player, Component.translatable(home.missingRespawnBlock() ? "cheat.gardengnome.take_us_home.no_bed" : "cheat.gardengnome.take_us_home.done"));
+
+		// The gnome's old spot is still loaded this tick. The home area is loaded by looking at it.
+		if (!(level.getBlockEntity(gnomePos) instanceof GnomeBlockEntity gnome)) {
+			return;
+		}
+
+		BlockState state = level.getBlockState(gnomePos);
+		GnomeBlockEntity traveler = new GnomeBlockEntity(gnomePos, state);
+		traveler.copyFrom(gnome);
+		boolean cheat = state.getBlock() instanceof GnomeBlock block && block.isCheat();
+		BlockPos spot = spotBeside(homeLevel, player.blockPosition());
+
+		Fx.particles(level, "minecraft:poof", gnomePos.getX() + 0.5, gnomePos.getY() + 0.5, gnomePos.getZ() + 0.5, 0.3, 15, 0.02);
+		level.removeBlock(gnomePos, false);
+
+		if (spot == null) {
+			GnomeInteractions.give(player, traveler.getLook().toStack(cheat));
+			Fx.tell(player, Component.translatable("cheat.gardengnome.take_us_home.pocket").withStyle(ChatFormatting.YELLOW));
+			return;
+		}
+
+		homeLevel.setBlock(spot, state.setValue(GnomeBlock.FACING, facing(spot, player)), Block.UPDATE_ALL);
+
+		if (homeLevel.getBlockEntity(spot) instanceof GnomeBlockEntity moved) {
+			moved.copyFrom(traveler);
+			moved.markVisited(homeLevel.getGameTime());
+		}
+
+		Fx.particles(homeLevel, "minecraft:poof", spot.getX() + 0.5, spot.getY() + 0.5, spot.getZ() + 0.5, 0.3, 15, 0.02);
+		Fx.sound(homeLevel, "minecraft:entity.fox.teleport", spot.getX() + 0.5, spot.getY() + 0.5, spot.getZ() + 0.5, 1.0F, 1.3F);
+	}
+
+	/** The nearest spot beside the player where the gnome can stand (not on the bed), up to three blocks out. */
+	private static @Nullable BlockPos spotBeside(ServerLevel level, BlockPos feet) {
+		for (int r = 1; r <= 3; r++) {
+			for (int dy : new int[] {0, 1, -1}) {
+				for (int dx = -r; dx <= r; dx++) {
+					for (int dz = -r; dz <= r; dz++) {
+						if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
+							continue;
+						}
+
+						BlockPos pos = feet.offset(dx, dy, dz);
+						BlockPos below = pos.below();
+
+						if (level.getBlockState(pos).isAir()
+								&& level.getBlockState(pos.above()).isAir()
+								&& level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) {
+							return pos;
+						}
+					}
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/** The horizontal direction from {@code pos} towards the player. */
+	private static Direction facing(BlockPos pos, ServerPlayer player) {
+		double dx = player.getX() - (pos.getX() + 0.5);
+		double dz = player.getZ() - (pos.getZ() + 0.5);
+
+		if (Math.abs(dx) > Math.abs(dz)) {
+			return dx > 0 ? Direction.EAST : Direction.WEST;
+		}
+
+		return dz > 0 ? Direction.SOUTH : Direction.NORTH;
 	}
 
 	private static void money(ServerPlayer player, ServerLevel level, BlockPos gnomePos, int emeralds) {
