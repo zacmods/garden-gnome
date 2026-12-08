@@ -1,6 +1,7 @@
-import { EntityComponentTypes, ItemComponentTypes, ItemStack, TimeOfDay, WeatherType, world } from "@minecraft/server";
+import { EntityComponentTypes, ItemComponentTypes, ItemStack, TimeOfDay, WeatherType, system, world } from "@minecraft/server";
 import { canUseWorldCheats } from "./access.js";
-import { give, particles, say, sound, tell } from "./fx.js";
+import { above, give, particles, say, sound, tell, yawTowards } from "./fx.js";
+import { GNOME_ENTITY, getLook, isCheatGnome, makeGnomeItem, setCheatGnome, setLook } from "./look.js";
 import { markVisited } from "./mischief.js";
 import { dailyGift, describe } from "./rewards.js";
 /** The cheat menu: id, button label, icon. Names are a nod to The Sims. */
@@ -15,7 +16,7 @@ export const CHEATS = [
     ["night", "Nighttime", "textures/items/ender_eye"],
     ["clear_skies", "Clear Skies", "textures/items/feather"],
     ["rain", "Make It Rain", "textures/items/bucket_water"],
-    ["go_home", "Go Home", "textures/items/bed_red"],
+    ["go_home", "Take Us Home", "textures/items/bed_red"],
     ["fix_everything", "Fix Everything", "textures/items/iron_pickaxe"],
     ["instant_harvest", "Instant Harvest", "textures/items/wheat"],
     ["gnome_gift", "Gnome Gift", "textures/items/apple_golden"],
@@ -81,7 +82,7 @@ export function runCheat(id, player, gnome) {
             overworld.setWeather(WeatherType.Rain);
             break;
         case "go_home":
-            goHome(player);
+            goHome(player, gnome);
             break;
         case "fix_everything": {
             const fixed = repairAll(player);
@@ -122,8 +123,17 @@ function shooMonsters(player, radius) {
     }
     return count;
 }
-/** Back to your bed, or to the world spawn if you haven't slept in one. */
-function goHome(player) {
+/** Waits between tries at finding the gnome a spot at home: the area there may still be loading. */
+const HOME_TRY_TICKS = 10;
+const HOME_TRIES = 10;
+/** World record of a gnome on its way home with a player, so quitting mid-trip doesn't lose it. */
+const HOMEBOUND = "gardengnome:homebound:";
+/**
+ * Back to your bed (or the world spawn if you haven't slept in one), and the gnome comes too. The gnome is lifted
+ * out of the world here and set down next to you once you've arrived and the area around you has loaded.
+ */
+function goHome(player, gnome) {
+    const traveler = gnome.isValid ? packGnome(gnome) : undefined;
     const spawn = player.getSpawnPoint();
     particles(player.dimension, "minecraft:white_smoke_particle", player.location, 15, 0.5);
     if (spawn) {
@@ -137,6 +147,108 @@ function goHome(player) {
         say(player, "No bed found, so here's the world spawn.");
     }
     sound(player.dimension, "mob.endermen.portal", player.location, 1, 1.2);
+    // Only now that the player is on their way does the gnome leave, so a failed trip leaves it where it was.
+    if (traveler && gnome.isValid) {
+        traveler.record = `${HOMEBOUND}${player.id}:${gnome.id}`;
+        world.setDynamicProperty(traveler.record, JSON.stringify({ look: traveler.look, cheat: traveler.cheat }));
+        particles(gnome.dimension, "minecraft:white_smoke_particle", above(gnome.location, 0.5), 12, 0.35);
+        gnome.remove();
+        system.runTimeout(() => bringGnome(player, traveler, 1), HOME_TRY_TICKS);
+    }
+}
+/** Everything a gnome is and remembers: its look, whether it's a Cheat Gnome, its owner and its timers. */
+function packGnome(gnome) {
+    const memory = {};
+    for (const id of gnome.getDynamicPropertyIds()) {
+        memory[id] = gnome.getDynamicProperty(id);
+    }
+    return { look: getLook(gnome), cheat: isCheatGnome(gnome), memory };
+}
+/** Sets the travelling gnome down next to the player, or puts it in their pocket if there's no room. */
+function bringGnome(player, traveler, attempt) {
+    // The player left the game: the world record hands the gnome back when they return.
+    if (!player.isValid)
+        return;
+    const spot = spotNextTo(player);
+    if (!spot && attempt < HOME_TRIES) {
+        system.runTimeout(() => bringGnome(player, traveler, attempt + 1), HOME_TRY_TICKS);
+        return;
+    }
+    if (spot) {
+        try {
+            const gnome = player.dimension.spawnEntity(GNOME_ENTITY, spot);
+            setLook(gnome, traveler.look);
+            setCheatGnome(gnome, traveler.cheat);
+            for (const [id, value] of Object.entries(traveler.memory)) {
+                gnome.setDynamicProperty(id, value);
+            }
+            gnome.setRotation({ x: 0, y: yawTowards(spot, player.location) });
+            markVisited(gnome);
+            particles(gnome.dimension, "minecraft:white_smoke_particle", above(spot, 0.5), 12, 0.35);
+            sound(gnome.dimension, "mob.shulker.teleport", spot, 1, 1.3);
+            world.setDynamicProperty(traveler.record, undefined);
+            return;
+        }
+        catch {
+            // Couldn't set it down after all: fall through to the pocket.
+        }
+    }
+    give(player, makeGnomeItem(traveler.look, traveler.cheat));
+    world.setDynamicProperty(traveler.record, undefined);
+    tell(player, "§eThere wasn't room for the gnome next to you, so it rode home in your pocket.");
+}
+/** Hands back a gnome whose trip home was cut short by the player leaving the game. Call when a player joins. */
+export function deliverHomeboundGnome(player) {
+    const prefix = `${HOMEBOUND}${player.id}:`;
+    for (const key of world.getDynamicPropertyIds()) {
+        if (!key.startsWith(prefix))
+            continue;
+        const raw = world.getDynamicProperty(key);
+        world.setDynamicProperty(key, undefined);
+        try {
+            const { look, cheat } = JSON.parse(String(raw));
+            give(player, makeGnomeItem(look, cheat === true));
+            tell(player, "§eYour gnome caught up with you. It's in your pocket.");
+        }
+        catch {
+            // A broken record: nothing sensible to hand back.
+        }
+    }
+}
+/** The nearest free spot beside the player (never on the bed), working outwards up to three blocks. */
+function spotNextTo(player) {
+    const dimension = player.dimension;
+    const x = Math.floor(player.location.x);
+    const y = Math.floor(player.location.y);
+    const z = Math.floor(player.location.z);
+    for (let r = 1; r <= 3; r++) {
+        for (const dy of [0, 1, -1]) {
+            for (let dx = -r; dx <= r; dx++) {
+                for (let dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) !== r)
+                        continue;
+                    const spot = { x: x + dx, y: y + dy, z: z + dz };
+                    if (roomForGnome(dimension, spot)) {
+                        return { x: spot.x + 0.5, y: spot.y, z: spot.z + 0.5 };
+                    }
+                }
+            }
+        }
+    }
+    return undefined;
+}
+function roomForGnome(dimension, location) {
+    try {
+        const block = dimension.getBlock(location);
+        const head = block?.above();
+        const floor = block?.below();
+        return !!block && !!head && !!floor && block.isAir && head.isAir && !floor.isAir && !floor.isLiquid
+            && !floor.typeId.endsWith("bed");
+    }
+    catch {
+        // Not loaded yet.
+        return false;
+    }
 }
 function repairAll(player) {
     const container = player.getComponent(EntityComponentTypes.Inventory)?.container;
