@@ -86,6 +86,7 @@ The Cheat Gnome works whether or not cheats are turned on in your world. The Net
 | Daytime / Nighttime | Sets the time |
 | Clear Skies / Make It Rain | Sets the weather |
 | Toggle Flight | Creative-style flight in survival (you still take fall damage when not flying) |
+| Take Us Home | Takes you to your bed (or the world spawn) and brings the gnome along; it lands beside you |
 | Fix Everything | Repairs every damaged item in your inventory |
 | Instant Harvest | Grows nearby crops to full size |
 | Gnome Gift | A random gift from the gift table, no waiting |
