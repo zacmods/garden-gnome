@@ -161,7 +161,7 @@ hands. In single-player that's always allowed; on a server it's for operators. O
 
 The repository includes a GitHub Actions workflow (`.github/workflows/build.yml`). Every push builds the
 mod. Open the **Actions** tab, click the latest run, and download **garden-gnome-jar** at the bottom.
-The `.jar` inside goes in your `mods` folder or up to Modrinth.
+The `.jar` inside goes in your `mods` folder or up to CurseForge.
 
 To build locally instead, install Java 25 and run `./gradlew build` (`gradlew.bat build` on Windows).
 The jar ends up in `build/libs/`.
