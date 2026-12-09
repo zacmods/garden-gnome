@@ -1,0 +1,135 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "gardengnome:gnome",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "gardengnome:hat": {
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "default": 14,
+          "client_sync": true
+        },
+        "gardengnome:beard": {
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "gardengnome:terracotta": {
+          "type": "int",
+          "range": [
+            0,
+            32
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "gardengnome:cheat": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "gardengnome:decoy": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        }
+      }
+    },
+    "component_groups": {
+      "gardengnome:decoy": {
+        "minecraft:timer": {
+          "looping": false,
+          "time": [
+            55,
+            65
+          ],
+          "randomInterval": true,
+          "time_down_event": {
+            "event": "gardengnome:vanish",
+            "target": "self"
+          }
+        }
+      },
+      "gardengnome:vanish": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 1.0
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deal_damage": "no"
+          }
+        ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:physics": {},
+      "minecraft:persistent": {},
+      "minecraft:body_rotation_always_follows_head": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:type_family": {
+        "family": [
+          "gnome",
+          "inanimate"
+        ]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "gardengnome:noop"
+            },
+            "interact_text": "action.interact.gardengnome.gnome"
+          }
+        ]
+      }
+    },
+    "events": {
+      "gardengnome:noop": {},
+      "gardengnome:become_decoy": {
+        "add": {
+          "component_groups": [
+            "gardengnome:decoy"
+          ]
+        }
+      },
+      "gardengnome:vanish": {
+        "add": {
+          "component_groups": [
+            "gardengnome:vanish"
+          ]
+        }
+      }
+    }
+  }
+}

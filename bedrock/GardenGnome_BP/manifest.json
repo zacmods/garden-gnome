@@ -1,0 +1,64 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Garden Gnome (Behavior)",
+    "description": "A throwback to The Sims cheat gnome. Garden Gnomes give gifts, take offerings and play harmless pranks; Cheat Gnomes add a cheat menu.",
+    "uuid": "d74fc1e0-a12b-414f-a534-11d5a0aff8ab",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f24e7dea-0ed3-46b1-9f46-d62fad82fb78",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "e770fe9b-fb25-426e-ad24-6ba82b796a8f",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b3c84b2c-5e32-4a0f-8eb1-7855b720b233",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.3.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ZacMods"
+    ],
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,6 @@
+pack.name=Garden Gnome
+pack.description=A throwback to The Sims cheat gnome.
+item.gardengnome:garden_gnome.name=§bGarden Gnome
+item.gardengnome:cheat_gnome.name=§dCheat Gnome
+entity.gardengnome:gnome.name=Gnome
+action.interact.gardengnome.gnome=Gnome
