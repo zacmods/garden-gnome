@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Garden Gnome (Resources)",
+    "description": "Models, textures and text for the Garden Gnome add-on.",
+    "uuid": "b3c84b2c-5e32-4a0f-8eb1-7855b720b233",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e7cdbda2-fc16-431b-adab-5bbf47ee5900",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d74fc1e0-a12b-414f-a534-11d5a0aff8ab",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ZacMods"
+    ],
+    "license": "MIT"
+  }
+}

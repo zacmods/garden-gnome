@@ -1,0 +1,12 @@
+{
+  "resource_pack_name": "gardengnome",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "gardengnome_garden_gnome": {
+      "textures": "textures/items/garden_gnome"
+    },
+    "gardengnome_cheat_gnome": {
+      "textures": "textures/items/cheat_gnome"
+    }
+  }
+}

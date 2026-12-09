@@ -1,5 +1,6 @@
 # Builds the mod on every push. The finished .jar appears under the
-# workflow run's "Artifacts" section (download "garden-gnome-jar").
+# workflow run's "Artifacts" section (download "garden-gnome-jar"), and the
+# Bedrock add-on next to it (download "garden-gnome-mcaddon").
 
 name: build
 on: [pull_request, push, workflow_dispatch]
@@ -26,3 +27,23 @@ jobs:
         with:
           name: garden-gnome-jar
           path: build/libs/*.jar
+
+  bedrock:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: check manifests
+        run: |
+          for m in bedrock/*/manifest.json; do
+            python3 -m json.tool "$m" > /dev/null
+          done
+      - name: package add-on
+        run: |
+          cd bedrock
+          zip -r -X ../GardenGnome.mcaddon GardenGnome_BP GardenGnome_RP
+      - name: capture add-on
+        uses: actions/upload-artifact@v7
+        with:
+          name: garden-gnome-mcaddon
+          path: GardenGnome.mcaddon
