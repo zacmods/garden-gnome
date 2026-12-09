@@ -162,7 +162,7 @@ hands. In single-player that's always allowed; on a server it's for operators. O
 
 The repository includes a GitHub Actions workflow (`.github/workflows/build.yml`). Every push builds the
 mod. Open the **Actions** tab, click the latest run, and download **garden-gnome-jar** at the bottom.
-The `.jar` inside goes in your `mods` folder or up to Modrinth.
+The `.jar` inside goes in your `mods` folder or up to CurseForge.
 
 To build locally instead, install Java 25 and run `./gradlew build` (`gradlew.bat build` on Windows).
 The jar ends up in `build/libs/`.
@@ -182,4 +182,4 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 
 To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
-When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
