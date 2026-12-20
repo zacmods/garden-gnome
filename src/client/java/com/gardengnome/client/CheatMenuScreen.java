@@ -69,7 +69,7 @@ public class CheatMenuScreen extends Screen {
 
 	private void press(String id) {
 		if (id.equals("settings")) {
-			Minecraft.getInstance().gui.setScreen(new GnomeSettingsScreen(this, info));
+			Minecraft.getInstance().setScreen(new GnomeSettingsScreen(this, info));
 			return;
 		}
 

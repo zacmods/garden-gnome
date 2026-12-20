@@ -88,7 +88,7 @@ public class GnomeSettingsScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		Minecraft.getInstance().gui.setScreen(parent);
+		Minecraft.getInstance().setScreen(parent);
 	}
 
 	@Override

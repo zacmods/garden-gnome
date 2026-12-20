@@ -40,9 +40,9 @@ public class GardenGnomeClient implements ClientModInitializer {
 
 		ClientPlayNetworking.registerGlobalReceiver(OpenGnomeMenuPayload.TYPE, (payload, context) -> {
 			if (payload.settingsOnly()) {
-				Minecraft.getInstance().gui.setScreen(new GnomeSettingsScreen(null, payload));
+				Minecraft.getInstance().setScreen(new GnomeSettingsScreen(null, payload));
 			} else {
-				Minecraft.getInstance().gui.setScreen(new CheatMenuScreen(payload));
+				Minecraft.getInstance().setScreen(new CheatMenuScreen(payload));
 			}
 		});
 	}
