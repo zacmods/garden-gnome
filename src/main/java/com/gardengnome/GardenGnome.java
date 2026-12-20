@@ -20,7 +20,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
@@ -90,7 +90,7 @@ public class GardenGnome {
 	public static final DeferredBlock<DecoyGnomeBlock> DECOY_GNOME_BLOCK = BLOCKS.registerBlock("decoy_gnome",
 			DecoyGnomeBlock::new, () -> BlockBehaviour.Properties.of()
 					.instabreak()
-					.sound(BlockSoundSets.STONE)
+					.sound(SoundType.STONE)
 					.noOcclusion()
 					.pushReaction(PushReaction.POPPED));
 
@@ -118,7 +118,7 @@ public class GardenGnome {
 	private static BlockBehaviour.Properties gnomeProperties() {
 		return BlockBehaviour.Properties.of()
 				.strength(1.0F, 1200.0F)
-				.sound(BlockSoundSets.STONE)
+				.sound(SoundType.STONE)
 				.noOcclusion()
 				.pushReaction(PushReaction.IMMOVEABLE);
 	}
