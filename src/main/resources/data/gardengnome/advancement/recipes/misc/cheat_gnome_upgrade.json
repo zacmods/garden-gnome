@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "gardengnome:cheat_gnome_upgrade"
+        "recipe": "gardengnome:cheat_gnome_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

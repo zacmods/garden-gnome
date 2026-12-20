@@ -92,7 +92,7 @@ public class GardenGnome {
 					.instabreak()
 					.sound(SoundType.STONE)
 					.noOcclusion()
-					.pushReaction(PushReaction.POPPED));
+					.pushReaction(PushReaction.DESTROY));
 
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GnomeBlockEntity>> GNOME_BLOCK_ENTITY = BLOCK_ENTITIES.register("gnome",
 			() -> new BlockEntityType<>(GnomeBlockEntity::new, Set.of(GNOME_BLOCK.get(), CHEAT_GNOME_BLOCK.get())));
@@ -120,7 +120,7 @@ public class GardenGnome {
 				.strength(1.0F, 1200.0F)
 				.sound(SoundType.STONE)
 				.noOcclusion()
-				.pushReaction(PushReaction.IMMOVEABLE);
+				.pushReaction(PushReaction.BLOCK);
 	}
 
 	private static ResourceKey<Block> blockKey(String path) {

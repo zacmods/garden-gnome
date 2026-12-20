@@ -1,5 +1,6 @@
 package com.gardengnome.block;
 
+import com.mojang.serialization.MapCodec;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -55,6 +56,16 @@ public class GnomeBlock extends BaseEntityBlock {
 		super(properties);
 		this.cheat = cheat;
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FACE, 0));
+	}
+
+	/**
+	 * Minecraft 26.2 still requires every {@link BaseEntityBlock} to name a codec (26.3 dropped this). The game
+	 * only uses block codecs for its own data-driven block types, never for modded blocks, so there is nothing to
+	 * serialize here.
+	 */
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {
+		throw new UnsupportedOperationException("Garden Gnome blocks are not data-driven");
 	}
 
 	/** True for the Cheat Gnome, false for the Garden Gnome. */
