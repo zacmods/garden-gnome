@@ -180,7 +180,7 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 | 26.4 | `main` | `neoforge-26.4` | `+26.4.jar` |
 | 26.3 | `26.3` | `neoforge-26.3` | `+26.3.jar` |
 | 26.2 | `26.2` | `neoforge-26.2` | `+26.2.jar` |
-| 26.1 | (none) | `neoforge-26.1` | `+26.1.jar` |
+| 26.1 | `26.1` | `neoforge-26.1` | `+26.1.jar` |
 
 NeoForge jars are named `garden-gnome-neoforge-…`, Fabric jars `garden-gnome-…`. To build another version, run the
 build on its branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
