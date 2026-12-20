@@ -89,7 +89,7 @@ public final class FlightFallDamage {
 
 	/** Only players who got flight from the gnome, are allowed to fly, and aren't in Creative or Spectator. */
 	private static boolean isTracked(ServerPlayer player) {
-		return Boolean.TRUE.equals(player.getAttached(GardenGnome.GNOME_FLIGHT))
+		return Boolean.TRUE.equals(player.getExistingDataOrNull(GardenGnome.GNOME_FLIGHT))
 				&& player.getAbilities().mayfly
 				&& !player.getAbilities().instabuild
 				&& !player.isSpectator();

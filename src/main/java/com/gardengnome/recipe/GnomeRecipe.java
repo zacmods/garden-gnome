@@ -119,7 +119,7 @@ public class GnomeRecipe extends CustomRecipe {
 		return List.of(new ShapedCraftingRecipeDisplay(
 				3, 3,
 				ingredients().stream().map(Ingredient::display).toList(),
-				new SlotDisplay.ItemStackSlotDisplay(new ItemStackTemplate(GardenGnome.GNOME_ITEM)),
+				new SlotDisplay.ItemStackSlotDisplay(new ItemStackTemplate(GardenGnome.GNOME_ITEM.get())),
 				new SlotDisplay.ItemStackSlotDisplay(new ItemStackTemplate(Items.CRAFTING_TABLE))
 		));
 	}

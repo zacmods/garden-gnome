@@ -108,7 +108,7 @@ public record GnomeLook(int hat, int beard, int terracotta) {
 
 	/** Builds a Garden Gnome or Cheat Gnome item carrying this look. */
 	public ItemStack toStack(boolean cheat) {
-		ItemStack stack = new ItemStack(cheat ? GardenGnome.CHEAT_GNOME_ITEM : GardenGnome.GNOME_ITEM);
+		ItemStack stack = new ItemStack(cheat ? GardenGnome.CHEAT_GNOME_ITEM.get() : GardenGnome.GNOME_ITEM.get());
 		applyTo(stack);
 		return stack;
 	}

@@ -1,5 +1,6 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'java-library'
+	id 'net.neoforged.moddev' version "${moddev_version}"
 }
 
 version = project.mod_version
@@ -9,44 +10,55 @@ base {
 	archivesName = project.archives_base_name
 }
 
-repositories {
-	// Loom adds the Minecraft and Fabric repositories automatically.
-}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-loom {
-	splitEnvironmentSourceSets()
+// The client-only classes live in src/client/java, like the Fabric version. NeoForge has no separate
+// client source set; GardenGnomeClient is only loaded on the client through @Mod(dist = Dist.CLIENT).
+sourceSets.main.java.srcDir 'src/client/java'
+
+neoForge {
+	version = project.neo_version
+
+	runs {
+		client {
+			client()
+		}
+
+		server {
+			server()
+			programArgument '--nogui'
+		}
+
+		configureEach {
+			logLevel = org.slf4j.event.Level.INFO
+		}
+	}
 
 	mods {
-		"gardengnome" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
 		}
 	}
 }
 
-dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+	var replaceProperties = [
+			minecraft_version_range: minecraft_version_range,
+			neo_version_range      : neo_version_range,
+			mod_id                 : mod_id,
+			mod_version            : mod_version,
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from "src/main/templates"
+	into "build/generated/sources/modMetadata"
 }
-
-processResources {
-	def version = project.version
-	inputs.property "version", version
-
-	filesMatching("fabric.mod.json") {
-		expand "version": version
-	}
-}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 	it.options.encoding = "UTF-8"
-}
-
-java {
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {

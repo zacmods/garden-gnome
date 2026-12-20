@@ -2,16 +2,19 @@ package com.gardengnome.gameplay;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import com.gardengnome.GardenGnome;
 import com.gardengnome.GnomeConfig;
@@ -21,6 +24,9 @@ import com.gardengnome.net.OpenGnomeMenuPayload;
 
 /** What happens when a player right-clicks or punches the gnome. */
 public final class GnomeInteractions {
+	/** The shared "c:flowers" item tag (the same tag Fabric's ConventionalItemTags.FLOWERS points to). */
+	private static final TagKey<Item> FLOWERS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "flowers"));
+
 	private GnomeInteractions() {
 	}
 
@@ -65,7 +71,7 @@ public final class GnomeInteractions {
 		gnome.markVisited(now);
 
 		// The gift timer belongs to the player, not the gnome, so moving the gnome doesn't reset it.
-		Long lastGift = player.getAttached(GardenGnome.LAST_GIFT);
+		Long lastGift = player.getExistingDataOrNull(GardenGnome.LAST_GIFT);
 
 		// Game time going backwards means a different world copy or a reset; don't lock the player out.
 		if (lastGift != null && lastGift > now) {
@@ -78,7 +84,7 @@ public final class GnomeInteractions {
 			ItemStack gift = Rewards.dailyGift(level.getRandom());
 			Component giftName = describe(gift);
 			give(player, gift);
-			player.setAttached(GardenGnome.LAST_GIFT, now);
+			player.setData(GardenGnome.LAST_GIFT, now);
 			Fx.tell(player, Component.translatable("gnome.gardengnome.gift", giftName).withStyle(ChatFormatting.GREEN));
 			celebrate(level, pos);
 		} else {
@@ -121,7 +127,7 @@ public final class GnomeInteractions {
 			}
 		}
 
-		ServerPlayNetworking.send(player, new OpenGnomeMenuPayload(gnome.getBlockPos(), Access.canEditSettings(player),
+		PacketDistributor.sendToPlayer(player, new OpenGnomeMenuPayload(gnome.getBlockPos(), Access.canEditSettings(player),
 				Access.canUseWorldCheats(player), settingsOnly, bits));
 	}
 
@@ -266,7 +272,7 @@ public final class GnomeInteractions {
 		NONE, FLOWER, SHINY, TREAT, INSULT;
 
 		public static Offering of(ItemStack stack) {
-			if (stack.is(ConventionalItemTags.FLOWERS)) {
+			if (stack.is(FLOWERS)) {
 				return FLOWER;
 			}
 

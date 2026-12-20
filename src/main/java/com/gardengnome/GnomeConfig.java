@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 
 /**
  * Settings for the gnomes. Stored in config/gardengnome.json and editable in-game from a Cheat Gnome's
@@ -52,7 +52,7 @@ public final class GnomeConfig {
 	}
 
 	private static Path path() {
-		return FabricLoader.getInstance().getConfigDir().resolve("gardengnome.json");
+		return FMLPaths.CONFIGDIR.get().resolve("gardengnome.json");
 	}
 
 	public static void load() {

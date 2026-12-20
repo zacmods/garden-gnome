@@ -1,50 +1,71 @@
 package com.gardengnome.client;
 
 import java.util.List;
+import java.util.function.ToIntFunction;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 
 import com.gardengnome.GardenGnome;
+import com.gardengnome.block.GnomeBlockEntity;
 import com.gardengnome.block.GnomeLook;
 import com.gardengnome.net.OpenGnomeMenuPayload;
 
-public class GardenGnomeClient implements ClientModInitializer {
-	@Override
-	public void onInitializeClient() {
+@Mod(value = GardenGnome.MOD_ID, dist = Dist.CLIENT)
+public class GardenGnomeClient {
+	public GardenGnomeClient(IEventBus modBus) {
+		modBus.addListener(GardenGnomeClient::registerTints);
+		modBus.addListener(GardenGnomeClient::registerPayloadHandlers);
+	}
+
+	private static void registerTints(RegisterColorHandlersEvent.BlockTintSources event) {
 		// Hat (tint 0), beard (tint 1) and coat (tint 2) colors come from each gnome's block entity.
-		BlockColorRegistry.register((state, level, pos, tints) -> {
-			GnomeLook look = GnomeLook.DEFAULT;
-
-			if (level != null && pos != null && level.getBlockEntityRenderData(pos) instanceof GnomeLook data) {
-				look = data;
-			}
-
-			tints.size(3);
-			tints.set(0, 0xFF000000 | look.hatRgb());
-			tints.set(1, 0xFF000000 | look.beardRgb());
-			tints.set(2, 0xFF000000 | look.coatRgb());
-		}, GardenGnome.GNOME_BLOCK, GardenGnome.CHEAT_GNOME_BLOCK);
+		event.register(List.of(
+				fromLook(GnomeLook::hatRgb),
+				fromLook(GnomeLook::beardRgb),
+				fromLook(GnomeLook::coatRgb)
+		), GardenGnome.GNOME_BLOCK.get(), GardenGnome.CHEAT_GNOME_BLOCK.get());
 
 		// Decoys always wear the classic outfit.
-		BlockColorRegistry.register(List.of(
+		event.register(List.of(
 				constant(GnomeLook.DEFAULT.hatRgb()),
 				constant(GnomeLook.DEFAULT.beardRgb()),
 				constant(GnomeLook.DEFAULT.coatRgb())
-		), GardenGnome.DECOY_GNOME_BLOCK);
+		), GardenGnome.DECOY_GNOME_BLOCK.get());
+	}
 
-		ClientPlayNetworking.registerGlobalReceiver(OpenGnomeMenuPayload.TYPE, (payload, context) -> {
+	private static void registerPayloadHandlers(RegisterClientPayloadHandlersEvent event) {
+		event.register(OpenGnomeMenuPayload.TYPE, (payload, context) -> {
 			if (payload.settingsOnly()) {
 				Minecraft.getInstance().gui.setScreen(new GnomeSettingsScreen(null, payload));
 			} else {
 				Minecraft.getInstance().gui.setScreen(new CheatMenuScreen(payload));
 			}
 		});
+	}
+
+	private static BlockTintSource fromLook(ToIntFunction<GnomeLook> part) {
+		return new BlockTintSource() {
+			@Override
+			public int color(BlockState state) {
+				return 0xFF000000 | part.applyAsInt(GnomeLook.DEFAULT);
+			}
+
+			@Override
+			public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+				GnomeLook look = level.getModelData(pos).get(GnomeBlockEntity.LOOK);
+				return 0xFF000000 | part.applyAsInt(look != null ? look : GnomeLook.DEFAULT);
+			}
+		};
 	}
 
 	private static BlockTintSource constant(int rgb) {

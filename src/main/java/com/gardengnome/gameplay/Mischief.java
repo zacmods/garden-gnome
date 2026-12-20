@@ -275,10 +275,10 @@ public final class Mischief {
 			BlockPos candidate = around.offset(random.nextInt(9) - 4, random.nextInt(3) - 1, random.nextInt(9) - 4);
 
 			if (canStandAt(level, candidate)) {
-				BlockState state = GardenGnome.DECOY_GNOME_BLOCK.defaultBlockState()
+				BlockState state = GardenGnome.DECOY_GNOME_BLOCK.get().defaultBlockState()
 						.setValue(DecoyGnomeBlock.FACING, directionTowards(candidate, player));
 				level.setBlock(candidate, state, Block.UPDATE_ALL);
-				level.scheduleTick(candidate, GardenGnome.DECOY_GNOME_BLOCK, DecoyGnomeBlock.LIFETIME_TICKS + random.nextInt(200));
+				level.scheduleTick(candidate, GardenGnome.DECOY_GNOME_BLOCK.get(), DecoyGnomeBlock.LIFETIME_TICKS + random.nextInt(200));
 				Fx.particles(level, "minecraft:poof", candidate.getX() + 0.5, candidate.getY() + 0.5, candidate.getZ() + 0.5, 0.25, 10, 0.02);
 				placed++;
 			}

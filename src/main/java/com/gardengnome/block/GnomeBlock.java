@@ -106,7 +106,7 @@ public class GnomeBlock extends BaseEntityBlock {
 
 	@Override
 	public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		return level.isClientSide() ? null : createTickerHelper(type, GardenGnome.GNOME_BLOCK_ENTITY, GnomeBlockEntity::serverTick);
+		return level.isClientSide() ? null : createTickerHelper(type, GardenGnome.GNOME_BLOCK_ENTITY.get(), GnomeBlockEntity::serverTick);
 	}
 
 	// ---------------------------------------------------------------------

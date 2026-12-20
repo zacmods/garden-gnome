@@ -97,7 +97,7 @@ public final class Cheats {
 				}
 
 				player.onUpdateAbilities();
-				player.setAttached(GardenGnome.GNOME_FLIGHT, canFly);
+				player.setData(GardenGnome.GNOME_FLIGHT, canFly);
 				Fx.say(player, Component.translatable(canFly ? "cheat.gardengnome.fly.on" : "cheat.gardengnome.fly.off"));
 			}
 			case "take_us_home" -> takeUsHome(player, level, gnomePos);

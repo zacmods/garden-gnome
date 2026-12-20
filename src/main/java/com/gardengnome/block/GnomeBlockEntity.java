@@ -18,11 +18,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
+
 import com.gardengnome.GardenGnome;
 import com.gardengnome.gameplay.Mischief;
 
 /** Remembers how the gnome looks and when it last saw a friendly face. */
 public class GnomeBlockEntity extends BlockEntity {
+	/** Carries the look to the client's tint code, which runs on the chunk-meshing thread. */
+	public static final ModelProperty<GnomeLook> LOOK = new ModelProperty<>();
+
 	private GnomeLook look = GnomeLook.DEFAULT;
 	/** Game time of the last interaction of any kind. */
 	private long lastVisitTick = 0;
@@ -35,7 +41,7 @@ public class GnomeBlockEntity extends BlockEntity {
 	private String ownerName = "";
 
 	public GnomeBlockEntity(BlockPos pos, BlockState state) {
-		super(GardenGnome.GNOME_BLOCK_ENTITY, pos, state);
+		super(GardenGnome.GNOME_BLOCK_ENTITY.get(), pos, state);
 	}
 
 	public GnomeLook getLook() {
@@ -158,6 +164,7 @@ public class GnomeBlockEntity extends BlockEntity {
 
 		// On the client, redraw the statue when its colors arrive.
 		if (this.level != null && this.level.isClientSide() && !oldLook.equals(this.look)) {
+			this.requestModelDataUpdate();
 			BlockState state = this.getBlockState();
 			this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_ALL);
 		}
@@ -175,7 +182,7 @@ public class GnomeBlockEntity extends BlockEntity {
 
 	/** Read by the client's tint code from the chunk-meshing thread. */
 	@Override
-	public Object getRenderData() {
-		return look;
+	public ModelData getModelData() {
+		return ModelData.of(LOOK, look);
 	}
 }
