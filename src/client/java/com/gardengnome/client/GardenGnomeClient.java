@@ -46,9 +46,9 @@ public class GardenGnomeClient {
 	private static void registerPayloadHandlers(RegisterClientPayloadHandlersEvent event) {
 		event.register(OpenGnomeMenuPayload.TYPE, (payload, context) -> {
 			if (payload.settingsOnly()) {
-				Minecraft.getInstance().gui.setScreen(new GnomeSettingsScreen(null, payload));
+				Minecraft.getInstance().setScreen(new GnomeSettingsScreen(null, payload));
 			} else {
-				Minecraft.getInstance().gui.setScreen(new CheatMenuScreen(payload));
+				Minecraft.getInstance().setScreen(new CheatMenuScreen(payload));
 			}
 		});
 	}
