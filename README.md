@@ -180,6 +180,7 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 | 26.4 | `main` | `+26.4.jar` |
 | 26.3 | `26.3` | `+26.3.jar` |
 | 26.2 | `26.2` | `+26.2.jar` |
+| 26.1 | `26.1` | `+26.1.jar` |
 
 To build an older version, run the build on its branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
