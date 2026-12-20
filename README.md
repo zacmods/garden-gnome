@@ -6,6 +6,7 @@ into a **Cheat Gnome**, which adds a cheat menu.
 
 - **Minecraft:** Java Edition 26.4
 - **Loader:** Fabric (requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api))
+- **NeoForge:** there's a NeoForge version too, on the `neoforge-*` branches (see [Minecraft versions](#minecraft-versions))
 - **Made for:** single-player (works on a LAN world too)
 - **Bedrock Edition:** there's an add-on version too, in [`bedrock/`](bedrock/README.md)
 
@@ -175,12 +176,15 @@ MIT
 
 Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
 
-| Minecraft | Branch | Jar name ends in |
-|---|---|---|
-| 26.4 | `main` | `+26.4.jar` |
-| 26.3 | `26.3` | `+26.3.jar` |
-| 26.2 | `26.2` | `+26.2.jar` |
-| 26.1 | `26.1` | `+26.1.jar` |
+| Minecraft | Fabric branch | NeoForge branch | Jar name ends in |
+|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `+26.4.jar` |
+| 26.3 | `26.3` | `neoforge-26.3` | `+26.3.jar` |
+| 26.2 | `26.2` | `neoforge-26.2` | `+26.2.jar` |
+| 26.1 | `26.1` | `neoforge-26.1` | `+26.1.jar` |
+
+NeoForge jars are named `garden-gnome-neoforge-…` (Actions download: **garden-gnome-neoforge-jar**), Fabric jars
+`garden-gnome-…`.
 
 To build an older version, run the build on its branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
