@@ -106,8 +106,8 @@ public class GardenGnome {
 		return ResourceKey.create(Registries.BLOCK, id(path));
 	}
 
-	public GardenGnome(FMLJavaModLoadingContext context) {
-		var modBus = context.getModBusGroup();
+	public GardenGnome(FMLJavaModLoadingContext modContext) {
+		var modBus = modContext.getModBusGroup();
 		GnomeConfig.load();
 
 		// Blocks, items, block entity

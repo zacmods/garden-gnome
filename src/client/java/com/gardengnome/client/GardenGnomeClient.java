@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
@@ -59,7 +60,8 @@ public final class GardenGnomeClient {
 
 			@Override
 			public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-				GnomeLook look = level.getModelData(pos).get(GnomeBlockEntity.LOOK);
+				// Forge adds getModelData to BlockGetter; the chunk-meshing region is one, though the type here isn't.
+				GnomeLook look = level instanceof BlockGetter getter ? getter.getModelData(pos).get(GnomeBlockEntity.LOOK) : null;
 				return 0xFF000000 | part.applyAsInt(look != null ? look : GnomeLook.DEFAULT);
 			}
 		};
