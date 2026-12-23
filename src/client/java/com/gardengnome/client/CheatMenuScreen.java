@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.gardengnome.net.GnomeNetwork;
 
 import com.gardengnome.gameplay.Cheats;
 import com.gardengnome.net.GnomeCheatPayload;
@@ -73,7 +73,7 @@ public class CheatMenuScreen extends Screen {
 			return;
 		}
 
-		ClientPacketDistributor.sendToServer(new GnomeCheatPayload(info.pos(), id));
+		GnomeNetwork.sendToServer(new GnomeCheatPayload(info.pos(), id));
 	}
 
 	@Override

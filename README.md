@@ -5,7 +5,8 @@ right-click it for daily gifts, offerings and (if you let it) harmless pranks. U
 into a **Cheat Gnome**, which adds a cheat menu.
 
 - **Minecraft:** Java Edition 26.1
-- **Loader:** NeoForge (this branch). The Fabric version is on `main` and its version branches.
+- **Loader:** Forge (this branch). The Fabric version is on `main` and its version branches, the NeoForge
+  version on the `neoforge-*` branches.
 - **Made for:** single-player (works on a LAN world too)
 - **Bedrock Edition:** there's an add-on version too, in [`bedrock/`](bedrock/README.md)
 
@@ -161,7 +162,7 @@ hands. In single-player that's always allowed; on a server it's for operators. O
 ## Building
 
 The repository includes a GitHub Actions workflow (`.github/workflows/build.yml`). Every push builds the
-mod. Open the **Actions** tab, click the latest run, and download **garden-gnome-neoforge-jar** at the bottom.
+mod. Open the **Actions** tab, click the latest run, and download **garden-gnome-forge-jar** at the bottom.
 The `.jar` inside goes in your `mods` folder or up to CurseForge.
 
 To build locally instead, install Java 25 and run `./gradlew build` (`gradlew.bat build` on Windows).
@@ -175,17 +176,17 @@ MIT
 
 Each jar works with one Minecraft version (and that version's hotfixes, like 26.1.1). The jar name ends in the version it's for.
 
-| Minecraft | Fabric branch | NeoForge branch | Jar name ends in |
-|---|---|---|---|
-| 26.4 | `main` | `neoforge-26.4` | `+26.4.jar` |
-| 26.3 | `26.3` | `neoforge-26.3` | `+26.3.jar` |
-| 26.2 | `26.2` | `neoforge-26.2` | `+26.2.jar` |
-| 26.1 | `26.1` | `neoforge-26.1` | `+26.1.jar` |
+| Minecraft | Fabric branch | NeoForge branch | Forge branch | Jar name ends in |
+|---|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `forge-26.4` | `+26.4.jar` |
+| 26.3 | `26.3` | `neoforge-26.3` | `forge-26.3` | `+26.3.jar` |
+| 26.2 | `26.2` | `neoforge-26.2` | `forge-26.2` | `+26.2.jar` |
+| 26.1 | `26.1` | `neoforge-26.1` | `forge-26.1` | `+26.1.jar` |
 
-NeoForge jars are named `garden-gnome-neoforge-…`, Fabric jars `garden-gnome-…`. To build another version, run the
+NeoForge jars are named `garden-gnome-neoforge-…`, Forge jars `garden-gnome-forge-…`, Fabric jars `garden-gnome-…`. To build another version, run the
 build on its branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
-Gameplay changes made on a Fabric branch need copying to the matching NeoForge branch by hand. Only these files
+Gameplay changes made on a Fabric branch need copying to the matching NeoForge and Forge branches by hand. Only these files
 differ between the loaders: `build.gradle`, `settings.gradle`, `gradle.properties`, the mod metadata
-(`fabric.mod.json` / `src/main/templates/META-INF/neoforge.mods.toml`), the CI workflows, `GardenGnome.java`,
-`GardenGnomeClient.java`, and the few lines that send packets, read per-player data or tint the statue.
+(`fabric.mod.json` / `src/main/templates/META-INF/neoforge.mods.toml` / `src/main/resources/META-INF/mods.toml`), the CI workflows, `GardenGnome.java`,
+`GardenGnomeClient.java`, on Forge `GnomeNetwork.java` and `PlayerData.java`, and the few lines that send packets, read per-player data or tint the statue.

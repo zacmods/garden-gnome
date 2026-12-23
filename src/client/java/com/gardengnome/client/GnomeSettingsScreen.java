@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.gardengnome.net.GnomeNetwork;
 
 import com.gardengnome.GnomeConfig;
 import com.gardengnome.net.GnomeSettingPayload;
@@ -69,7 +69,7 @@ public class GnomeSettingsScreen extends Screen {
 			this.addRenderableWidget(Button.builder(toggleLabel(index), b -> {
 				toggles[index] = !toggles[index];
 				b.setMessage(toggleLabel(index));
-				ClientPacketDistributor.sendToServer(new GnomeSettingPayload(info.pos(), key, Boolean.toString(toggles[index])));
+				GnomeNetwork.sendToServer(new GnomeSettingPayload(info.pos(), key, Boolean.toString(toggles[index])));
 			}).pos(x, y).size(buttonWidth, BUTTON_HEIGHT)
 					.tooltip(Tooltip.create(Component.translatable("setting.gardengnome." + key + ".desc")))
 					.build());
