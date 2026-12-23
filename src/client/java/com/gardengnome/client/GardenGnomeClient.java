@@ -11,6 +11,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelDataManager;
 
 import com.gardengnome.GardenGnome;
 import com.gardengnome.block.GnomeBlockEntity;
@@ -60,8 +62,11 @@ public final class GardenGnomeClient {
 
 			@Override
 			public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-				// Forge adds getModelData to BlockGetter; the chunk-meshing region is one, though the type here isn't.
-				GnomeLook look = level instanceof BlockGetter getter ? getter.getModelData(pos).get(GnomeBlockEntity.LOOK) : null;
+				// The chunk-meshing region is a BlockGetter, which Forge gives the client level's model data manager.
+				// (Forge's own chunk meshing reads it from this thread too.)
+				ModelDataManager manager = level instanceof BlockGetter getter ? getter.getModelDataManager() : null;
+				ModelData data = manager != null ? manager.getAt(pos) : null;
+				GnomeLook look = data != null ? data.get(GnomeBlockEntity.LOOK) : null;
 				return 0xFF000000 | part.applyAsInt(look != null ? look : GnomeLook.DEFAULT);
 			}
 		};
