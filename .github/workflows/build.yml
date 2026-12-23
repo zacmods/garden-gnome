@@ -1,5 +1,5 @@
 # Builds the mod on every push. The finished .jar appears under the
-# workflow run's "Artifacts" section (download "garden-gnome-neoforge-jar"), and the
+# workflow run's "Artifacts" section (download "garden-gnome-forge-jar"), and the
 # Bedrock add-on next to it (download "garden-gnome-mcaddon").
 
 name: build
@@ -25,7 +25,7 @@ jobs:
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: garden-gnome-neoforge-jar
+          name: garden-gnome-forge-jar
           path: build/libs/*.jar
 
   bedrock:

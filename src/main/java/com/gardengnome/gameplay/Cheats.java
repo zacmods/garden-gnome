@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 
-import com.gardengnome.GardenGnome;
+import com.gardengnome.PlayerData;
 import com.gardengnome.block.GnomeBlock;
 import com.gardengnome.block.GnomeBlockEntity;
 
@@ -97,7 +97,7 @@ public final class Cheats {
 				}
 
 				player.onUpdateAbilities();
-				player.setData(GardenGnome.GNOME_FLIGHT, canFly);
+				PlayerData.setGnomeFlight(player, canFly);
 				Fx.say(player, Component.translatable(canFly ? "cheat.gardengnome.fly.on" : "cheat.gardengnome.fly.off"));
 			}
 			case "take_us_home" -> takeUsHome(player, level, gnomePos);

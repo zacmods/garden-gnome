@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[1,)"
+loaderVersion="${forge_version_range}"
 license="MIT"
 
 [[mods]]
@@ -7,21 +7,21 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="Garden Gnome"
 authors="ZacMods"
-iconFile="assets/gardengnome/icon.png"
+logoFile="assets/gardengnome/icon.png"
 description='''
 A throwback to The Sims cheat gnome. Craft a Garden Gnome for daily gifts, offerings and harmless mischief, then upgrade it with a Nether Star into a Cheat Gnome with a cheat menu.
 '''
 
 [[dependencies.${mod_id}]]
-    modId="neoforge"
-    type="required"
-    versionRange="${neo_version_range}"
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
-    type="required"
+    mandatory=true
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"

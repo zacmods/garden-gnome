@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 
-import com.gardengnome.GardenGnome;
+import com.gardengnome.PlayerData;
 
 /**
  * Vanilla skips fall damage for anyone who is allowed to fly. That makes sense in Creative, but the gnome's
@@ -89,7 +89,7 @@ public final class FlightFallDamage {
 
 	/** Only players who got flight from the gnome, are allowed to fly, and aren't in Creative or Spectator. */
 	private static boolean isTracked(ServerPlayer player) {
-		return Boolean.TRUE.equals(player.getExistingDataOrNull(GardenGnome.GNOME_FLIGHT))
+		return PlayerData.gnomeFlight(player)
 				&& player.getAbilities().mayfly
 				&& !player.getAbilities().instabuild
 				&& !player.isSpectator();

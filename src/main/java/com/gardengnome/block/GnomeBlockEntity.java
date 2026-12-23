@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 
 import com.gardengnome.GardenGnome;
 import com.gardengnome.gameplay.Mischief;
@@ -183,6 +183,6 @@ public class GnomeBlockEntity extends BlockEntity {
 	/** Read by the client's tint code from the chunk-meshing thread. */
 	@Override
 	public ModelData getModelData() {
-		return ModelData.of(LOOK, look);
+		return ModelData.builder().with(LOOK, look).build();
 	}
 }

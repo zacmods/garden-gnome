@@ -14,12 +14,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import com.gardengnome.GardenGnome;
 import com.gardengnome.GnomeConfig;
+import com.gardengnome.PlayerData;
 import com.gardengnome.block.GnomeBlock;
 import com.gardengnome.block.GnomeBlockEntity;
+import com.gardengnome.net.GnomeNetwork;
 import com.gardengnome.net.OpenGnomeMenuPayload;
 
 /** What happens when a player right-clicks or punches the gnome. */
@@ -71,7 +72,7 @@ public final class GnomeInteractions {
 		gnome.markVisited(now);
 
 		// The gift timer belongs to the player, not the gnome, so moving the gnome doesn't reset it.
-		Long lastGift = player.getExistingDataOrNull(GardenGnome.LAST_GIFT);
+		Long lastGift = PlayerData.lastGift(player);
 
 		// Game time going backwards means a different world copy or a reset; don't lock the player out.
 		if (lastGift != null && lastGift > now) {
@@ -84,7 +85,7 @@ public final class GnomeInteractions {
 			ItemStack gift = Rewards.dailyGift(level.getRandom());
 			Component giftName = describe(gift);
 			give(player, gift);
-			player.setData(GardenGnome.LAST_GIFT, now);
+			PlayerData.setLastGift(player, now);
 			Fx.tell(player, Component.translatable("gnome.gardengnome.gift", giftName).withStyle(ChatFormatting.GREEN));
 			celebrate(level, pos);
 		} else {
@@ -127,7 +128,7 @@ public final class GnomeInteractions {
 			}
 		}
 
-		PacketDistributor.sendToPlayer(player, new OpenGnomeMenuPayload(gnome.getBlockPos(), Access.canEditSettings(player),
+		GnomeNetwork.sendToPlayer(player, new OpenGnomeMenuPayload(gnome.getBlockPos(), Access.canEditSettings(player),
 				Access.canUseWorldCheats(player), settingsOnly, bits));
 	}
 
